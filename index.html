@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+<title>1412 • ZxonivV1 • v9.8 BLUE SWITCH PANEL</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(56, 189, 248, 0.25);
+  }
+  html, body {
+    margin: 0;
+    padding: 16px 14px 54px;
+    min-height: 100vh;
+    background-color: #05080f;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .top-row {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .winged-1412 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(13, 22, 38, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 11px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #e0f2fe;
+  }
+  .winged-1412 svg {
+    width: 18px;
+    height: 14px;
+    fill: #38bdf8;
+    flex-shrink: 0;
+  }
+  .blue-switch-tag {
+    background: rgba(12, 74, 110, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #7dd3fc;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+  .header-block {
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .avatar-circle {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.22), rgba(7, 12, 23, 0.96) 72%);
+    border: 2px solid #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    margin-bottom: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .avatar-circle.has-img img {
+    display: block;
+  }
+  .avatar-placeholder {
+    font-size: 11px;
+    font-weight: 800;
+    color: #93c5fd;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .avatar-circle.has-img .avatar-placeholder {
+    display: none;
+  }
+  .by-handle {
+    font-size: 16px;
+    font-weight: 800;
+    font-style: italic;
+    color: #7dd3fc;
+  }
+  .dev-name {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-top: 6px;
+  }
+  .panel-sub {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #64748b;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .badge-strip {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .model-pill {
+    background: rgba(14, 165, 233, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.6);
+    color: #7dd3fc;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .phone-pill {
+    background: rgba(30, 58, 138, 0.45);
+    border: 1px solid rgba(96, 165, 250, 0.55);
+    color: #dbeafe;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+  .dev-id-pill {
+    background: rgba(12, 74, 110, 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #bae6fd;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .gate-card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(10, 17, 30, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #f8fafc;
+    line-height: 1.3;
+  }
+  .dot-blue {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+    flex-shrink: 0;
+  }
+  .status-pill {
+    background: rgba(13, 22, 38, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #e2e8f0;
+    text-align: center;
+    line-height: 1.25;
+    flex-shrink: 0;
+  }
+  .status-pill.err {
+    border-color: rgba(248, 113, 113, 0.65);
+    background: rgba(127, 29, 29, 0.45);
+    color: #fecaca;
+  }
+  .sub-panel {
+    background: #070c17;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .field-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #cbd5e1;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .input-with-copy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .key-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 13px;
+    border-radius: 11px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: #0b1324;
+    color: #f8fafc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    outline: none;
+  }
+  .key-input:focus {
+    border-color: #38bdf8;
+  }
+  .btn-copy-inline {
+    padding: 12px 13px;
+    border-radius: 11px;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    background: rgba(14, 165, 233, 0.2);
+    color: #7dd3fc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .last-key-bar {
+    margin-top: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #93c5fd;
+  }
+  .last-key-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 800;
+    color: #7dd3fc;
+    word-break: break-all;
+  }
+  .btn-restore-last {
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(12, 74, 110, 0.55);
+    color: #e0f2fe;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hint-pill {
+    margin-top: 10px;
+    display: inline-block;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .hint-pill.err {
+    border-color: rgba(248, 113, 113, 0.55);
+    color: #fca5a5;
+  }
+  .btn-verify {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #1d8cf8 0%, #0c63b8 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(14, 116, 214, 0.35);
+    margin-bottom: 10px;
+  }
+  .btn-clear {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: #131f33;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .session-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .session-box {
+    flex: 1;
+    min-width: 0;
+    background: #070e1c;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #e0f2fe;
+    line-height: 1.35;
+    word-break: break-all;
+  }
+  .logout-btn {
+    padding: 10px 14px;
+    border-radius: 11px;
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    background: rgba(127, 29, 29, 0.55);
+    color: #fecaca;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .menu-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .m-tab {
+    padding: 10px 8px;
+    border-radius: 11px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: #0b1324;
+    color: #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-tab.active {
+    border-color: #38bdf8;
+    background: rgba(14, 165, 233, 0.16);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+  }
+  .feat-card {
+    background: #070c17;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .feat-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .feat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    background: #0c1629;
+    color: #7dd3fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .feat-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #f8fafc;
+  }
+  .feat-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .feat-sub.active-txt {
+    color: #38bdf8;
+  }
+  .ios-switch {
+    width: 52px;
+    height: 28px;
+    border-radius: 999px;
+    background: #273244;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+  .ios-switch::after {
+    content: "";
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.2s ease;
+  }
+  .ios-switch.on {
+    background: #1d8cf8;
+  }
+  .ios-switch.on::after {
+    transform: translateX(24px);
+  }
+  .select-game-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 0.7px;
+    margin: 14px 0 8px;
+    text-transform: uppercase;
+  }
+  .game-card {
+    background: #070c17;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .game-open {
+    font-size: 11px;
+    font-weight: 900;
+    color: #38bdf8;
+    margin-top: 2px;
+  }
+  .game-arrow {
+    color: #38bdf8;
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .footer-dev {
+    margin-top: 18px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 0.4px;
+  }
+  .hidden {
+    display: none !important;
+  }
+  #inlineGenModal:not(.hidden) {
+    display: flex !important;
+  }
+</style>
+</head>
+<body>
+  <div class="top-row">
+    <div class="winged-1412">
+      <svg viewBox="0 0 24 16"><path d="M22 3C16 2 10 4 5 8L2 6L4 10L1 12L6 12C11 11 17 8 22 3Z"/></svg>
+      <span>1412</span>
+      <svg viewBox="0 0 24 16"><path d="M2 3C8 2 14 4 19 8L22 6L20 10L23 12L18 12C13 11 7 8 2 3Z"/></svg>
+    </div>
+    <div class="blue-switch-tag">ZxonivV1 • v9.8 BLUE</div>
+  </div>
+
+  <div id="gatePage" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="header-block">
+      <div id="avatarCircle" class="avatar-circle" title="กดเพื่อเลือกรูป">
+        <img id="avatarImg" alt="Avatar" src="" />
+        <span class="avatar-placeholder">ใส่รูป<br/>วงกลม</span>
+      </div>
+      <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+
+      <div class="by-handle">by ZxonivV1</div>
+      <div class="dev-name">ZxonivV1</div>
+      <div class="panel-sub">1412 • ZXONIVV1 • MODEL v9.8 BLUE SWITCH</div>
+      <div class="badge-strip">
+        <span class="model-pill">MODEL: v9.8</span>
+        <span id="phoneModelBadge" class="phone-pill">PHONE: DETECTING...</span>
+        <span id="deviceIdBadge" class="dev-id-pill">MOBILE ID: LOADING...</span>
+      </div>
+    </div>
+
+    <div class="gate-card">
+      <div class="card-head">
+        <div class="title-wrap"><span class="dot-blue"></span> ZxonivV1 KEY GATE //<br/>MODEL v9.8 VERIFY</div>
+        <div id="statusBadge" class="status-pill">รอตรวจ<br/>สอบ</div>
+      </div>
+
+      <div class="sub-panel">
+        <div class="field-label">ENTER ZUM KEY (รุ่น v9.8 • เซฟคีย์ล่าสุดอัตโนมัติ • ล็อก 1 คีย์ต่อ 1 ไอดีมือถือ)</div>
+        <div class="input-with-copy">
+          <input id="keyInput" type="text" class="key-input" placeholder="ZUM-XXXX-T7M-XXXX" />
+          <button type="button" id="btnCopyKeyBox" class="btn-copy-inline" title="COPY KEY">COPY</button>
+        </div>
+        <div class="last-key-bar">
+          <div>คีย์ล่าสุดที่เซฟไว้: <span id="lastSavedKeyText" class="last-key-val">ยังไม่มี</span></div>
+          <button type="button" id="btnRestoreLastKey" class="btn-restore-last">ใส่คีย์ล่าสุด</button>
+        </div>
+        <div class="last-key-bar" style="margin-top:7px;">
+          <div>ตั้งเลข iOS เอง (ถ้าเบราว์เซอร์ส่งเลขผิด): <span id="iosOverrideLabel" class="last-key-val">อัตโนมัติ</span></div>
+          <button type="button" id="btnSetIosVer" class="btn-restore-last">ตั้งเลข iOS</button>
+        </div>
+        <div class="last-key-bar" style="margin-top:6px;gap:6px;">
+          <button type="button" id="btnQuickIos26" class="btn-restore-last">ตั้งเป็น iOS 26</button>
+          <button type="button" id="btnResetIosAuto" class="btn-restore-last">รีเซ็ตอัตโนมัติ</button>
+        </div>
+        <div>
+          <span id="hintPill" class="hint-pill">ระบบเซฟคีย์ล่าสุดที่กรอกไว้ให้อัตโนมัติ (ใช้ได้คนเดียวต่อเครื่อง)</span>
+        </div>
+      </div>
+
+      <button type="button" id="btnVerify" class="btn-verify">ยืนยันคีย์ / VERIFY KEY</button>
+      <button type="button" id="btnClear" class="btn-clear">ล้างช่องชั่วคราว (ยังจำคีย์ล่าสุดไว้)</button>
+      <button type="button" id="btnOpenGenPage" class="btn-clear" style="margin-top:8px;">เปิดหน้าสร้างคีย์ / KEY GENERATOR</button>
+    </div>
+  </div>
+
+  <div id="menuPage" class="hidden" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div class="header-block">
+      <div class="by-handle">by ZxonivV1</div>
+      <div class="dev-name">ZxonivV1</div>
+      <div class="panel-sub">1412 • ZXONIVV1 • MODEL v9.8 BLUE SWITCH</div>
+      <div class="badge-strip">
+        <span class="model-pill">MODEL: v9.8</span>
+        <span id="menuPhoneModelBadge" class="phone-pill">PHONE: DETECTING...</span>
+        <span id="menuDeviceIdBadge" class="dev-id-pill">MOBILE ID: LOADING...</span>
+      </div>
+    </div>
+
+    <div class="gate-card">
+      <div class="session-header">
+        <div class="session-box" id="menuSessionInfo">
+          v9.8 • ZxonivV1 • ZUM-XXXX-T7M-XXXX • <span>00:07:00</span>
+        </div>
+        <button type="button" id="btnLogout" class="logout-btn">LOGOUT</button>
+      </div>
+
+      <div class="menu-tabs">
+        <button type="button" class="m-tab active" data-tab="aimbot">◎ Aimbot</button>
+        <button type="button" class="m-tab" data-tab="misc">☆ Misc</button>
+        <button type="button" class="m-tab" data-tab="info">ⓘ Info</button>
+      </div>
+
+      <div id="tabAimbot">
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">◎</div>
+            <div>
+              <div class="feat-title">Enable Aimbot</div>
+              <div class="feat-sub" id="subAimbot">ไม่ได้ใช้งาน</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" data-target="subAimbot"></button>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">↗</div>
+            <div>
+              <div class="feat-title">Enable SG Aimbot</div>
+              <div class="feat-sub" id="subSgAimbot">ไม่ได้ใช้งาน</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" data-target="subSgAimbot"></button>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">✕</div>
+            <div>
+              <div class="feat-title">Ignore Knocked</div>
+              <div class="feat-sub" id="subKnocked">ไม่ได้ใช้งาน</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" data-target="subKnocked"></button>
+        </div>
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">🔒</div>
+            <div>
+              <div class="feat-title">Lock Hall</div>
+              <div class="feat-sub" id="subLockHall">ไม่ได้ใช้งาน</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" id="swLockHall" data-target="subLockHall"></button>
+        </div>
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">🎯</div>
+            <div>
+              <div class="feat-title">Neck Lock (ล็อคคอตัวละคร)</div>
+              <div class="feat-sub" id="subNeckLock">ไม่ได้ใช้งาน • Target: Neck</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" id="swNeckLock" data-target="subNeckLock"></button>
+        </div>
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">🦴</div>
+            <div>
+              <div class="feat-title">Skeleton ESP (มองโครงกระดูก)</div>
+              <div class="feat-sub" id="subSkeletonEsp">ไม่ได้ใช้งาน • Mode: Skeleton Preview</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" id="swSkeletonEsp" data-target="subSkeletonEsp"></button>
+        </div>
+
+        <div id="gameStatusBanner" class="sub-panel" style="margin-top:12px;margin-bottom:8px;padding:11px 12px;">
+          <div class="field-label" style="margin-bottom:4px;font-size:10.5px;color:#7dd3fc;">GAME PANEL STATUS // v9.8</div>
+          <div id="gameStatusText" style="font-size:11.5px;font-weight:700;color:#e2e8f0;line-height:1.4;">พร้อมใช้งาน • ยังไม่ได้เลือกเกม (เลือก Free Fire หรือ Free Fire MAX ด้านล่าง)</div>
+        </div>
+        <div class="select-game-label">SELECT GAME</div>
+
+        <div class="game-card" data-game="Free Fire">
+          <div class="feat-left">
+            <div class="feat-icon">📈</div>
+            <div>
+              <div class="feat-title">Free Fire</div>
+              <div class="game-open">OPEN GAME</div>
+            </div>
+          </div>
+          <div class="game-arrow">&gt;</div>
+        </div>
+
+        <div class="game-card" data-game="Free Fire MAX">
+          <div class="feat-left">
+            <div class="feat-icon">⚡</div>
+            <div>
+              <div class="feat-title">Free Fire MAX</div>
+              <div class="game-open">OPEN GAME</div>
+            </div>
+          </div>
+          <div class="game-arrow">&gt;</div>
+        </div>
+      </div>
+
+      <div id="tabMisc" class="hidden">
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">✦</div>
+            <div>
+              <div class="feat-title">Smooth Touch</div>
+              <div class="feat-sub" id="subSmooth">ไม่ได้ใช้งาน</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" data-target="subSmooth"></button>
+        </div>
+        <div class="feat-card">
+          <div class="feat-left">
+            <div class="feat-icon">👕</div>
+            <div>
+              <div class="feat-title">FF Outfit Mod (มอดชุดตัวละคร)</div>
+              <div class="feat-sub" id="subFfOutfit">ไม่ได้ใช้งาน • Profile: Free Fire Outfit</div>
+            </div>
+          </div>
+          <button type="button" class="ios-switch" id="swFfOutfit" data-target="subFfOutfit"></button>
+        </div>
+      </div>
+
+      <div id="tabInfo" class="hidden">
+        <div class="sub-panel" style="margin-bottom:0;">
+          <div class="field-label" style="margin-bottom:6px;">MODEL, PHONE &amp; MOBILE ID INFO</div>
+          <div id="infoEmbeddedText" class="hint-pill" style="margin-top:0;">MODEL: v9.8 • PHONE: DETECTING... • SINGLE MOBILE ID LOCK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div id="inlineGenModal" class="hidden" style="position:fixed;inset:0;background:rgba(3,7,18,0.86);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;">
+    <div class="gate-card" style="position:relative;max-height:90vh;overflow:auto;">
+      <div class="card-head">
+        <div class="title-wrap"><span class="dot-blue"></span> QUICK ZUM KEY GENERATOR // v9.8</div>
+        <button type="button" id="btnCloseInlineGen" class="btn-restore-last" style="padding:6px 11px;">ปิด</button>
+      </div>
+      <div class="sub-panel" style="margin-bottom:10px;">
+        <div class="field-label">DURATION (เช่น 30s, 7m, 30m, 1h, 1d)</div>
+        <input id="inlineGenDur" type="text" class="key-input" style="width:100%;margin-bottom:8px;" value="7m" />
+        <div id="inlineGenKeyOut" class="key-input" style="width:100%;text-align:center;color:#7dd3fc;">ZUM-XXXX-T7M-XXXX</div>
+      </div>
+      <button type="button" id="btnInlineGenMake" class="btn-verify" style="margin-bottom:8px;">สร้างคีย์ ZUM ใหม่</button>
+      <button type="button" id="btnInlineGenUse" class="btn-clear">ใส่คีย์นี้ลงช่องกรอกทันที</button>
+    </div>
+  </div>
+  <div class="footer-dev">DEV BY THAO SAENG • MODEL v9.8</div>
+
+<script>
+(function () {
+  var MODEL_VERSION = "v9.8";
+  var LAST_KEY_STORAGE = "ZXONIVV1_LAST_ENTERED_KEY";
+  var ACTIVE_KEY_STORAGE = "ZXONIVV1_ACTIVE_ZUM_KEY";
+
+  var gatePage = document.getElementById("gatePage");
+  var menuPage = document.getElementById("menuPage");
+  var keyInput = document.getElementById("keyInput");
+  var lastSavedKeyText = document.getElementById("lastSavedKeyText");
+  var btnRestoreLastKey = document.getElementById("btnRestoreLastKey");
+  var btnCopyKeyBox = document.getElementById("btnCopyKeyBox");
+  var badge = document.getElementById("statusBadge");
+  var hint = document.getElementById("hintPill");
+  var sessionInfo = document.getElementById("menuSessionInfo");
+  var infoEmbeddedText = document.getElementById("infoEmbeddedText");
+  var phoneModelBadge = document.getElementById("phoneModelBadge");
+  var menuPhoneModelBadge = document.getElementById("menuPhoneModelBadge");
+  var deviceIdBadge = document.getElementById("deviceIdBadge");
+  var menuDeviceIdBadge = document.getElementById("menuDeviceIdBadge");
+
+  var countdownInterval = null;
+  var currentKey = "";
+  var currentLabel = "";
+  var expiresAtMs = null;
+  var remainingSec = null;
+
+  var zumEmbeddedRegex = /^ZUM-[A-Z0-9]{4}-(UNLIM|T\d+[SMHD])-[A-Z0-9]{4}$/i;
+
+  function extractIosVersion(uaStr) {
+    var s = uaStr || "";
+    var matches = [];
+    var patterns = [
+      /(?:iPhone|iPad|CPU)\s+OS\s+([\d_]+(?:\.[\d_]+)?)/gi,
+      /\bOS\s+([\d_]+(?:\.[\d_]+)?)\s+like\s+Mac\s+OS\s+X/gi,
+      /Version\/([\d.]+).*Mobile\//gi
+    ];
+    for (var i = 0; i < patterns.length; i++) {
+      var re = patterns[i];
+      var m;
+      while ((m = re.exec(s)) !== null) {
+        if (m[1]) {
+          matches.push(m[1].replace(/_/g, ".").trim());
+        }
+      }
+    }
+    return matches.length ? matches[matches.length - 1] : "";
+  }
+
+  function getSavedIosOverride() {
+    try {
+      return (localStorage.getItem("ZXONIVV1_IOS_VER_OVERRIDE") || "").trim();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function detectPhoneModel() {
+    var ua = navigator.userAgent || "";
+    var plat = navigator.platform || "";
+    var model = "";
+    var overrideIos = getSavedIosOverride();
+
+    var buildMatch = ua.match(/Build\/([A-Za-z0-9._-]+)/);
+    var androidDeviceMatch = ua.match(/Android\s+[\d.]+;\s*([^;)]+)\s+Build/i);
+    if (androidDeviceMatch && androidDeviceMatch[1]) {
+      model = androidDeviceMatch[1].trim();
+    } else if (/iPhone/i.test(ua) || (/iPhone/i.test(plat) && !/Mac|Win|Android/i.test(ua))) {
+      var iosVer = overrideIos || extractIosVersion(ua);
+      model = iosVer ? ("iPhone (iOS " + iosVer + ")") : "iPhone (iOS)";
+    } else if (/iPad/i.test(ua) || (/iPad/i.test(plat) && !/Mac|Win|Android/i.test(ua))) {
+      var ipadVer = overrideIos || extractIosVersion(ua);
+      model = ipadVer ? ("iPad (iPadOS " + ipadVer + ")") : "iPad (iPadOS)";
+    } else if (/iPod/i.test(ua)) {
+      var ipodVer = overrideIos || extractIosVersion(ua);
+      model = ipodVer ? ("iPod (iOS " + ipodVer + ")") : "iPod (iOS)";
+    } else if (/Android/i.test(ua)) {
+      var andVer = (ua.match(/Android\s+([\d.]+)/i) || [])[1];
+      model = andVer ? ("Android " + andVer + " Mobile") : "Android Mobile";
+    } else if (/Macintosh|Mac OS X/i.test(ua)) {
+      model = "MacBook / iMac";
+    } else if (/Windows/i.test(ua)) {
+      model = "Windows PC";
+    } else {
+      model = plat || "Mobile Device";
+    }
+
+    if (buildMatch && buildMatch[1] && !/iPhone|iPad|iPod/i.test(model)) {
+      model = model + " (" + buildMatch[1] + ")";
+    }
+    return model;
+  }
+
+  var detectedPhoneModel = detectPhoneModel();
+  if (phoneModelBadge) phoneModelBadge.textContent = "PHONE: " + detectedPhoneModel;
+  if (menuPhoneModelBadge) menuPhoneModelBadge.textContent = "PHONE: " + detectedPhoneModel;
+
+  function randomCode(len) {
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var out = "";
+    for (var i = 0; i < len; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return out;
+  }
+
+  function getOrCreateMobileId() {
+    var id = "";
+    try {
+      id = (localStorage.getItem("ZXONIVV1_MOBILE_ID") || "").trim().toUpperCase();
+      if (!id) {
+        var envHint = [
+          detectedPhoneModel || "",
+          navigator.platform || "",
+          screen.width || "",
+          screen.height || "",
+          navigator.language || ""
+        ].join("|");
+        var hash = 0;
+        for (var i = 0; i < envHint.length; i++) {
+          hash = ((hash << 5) - hash) + envHint.charCodeAt(i);
+          hash |= 0;
+        }
+        var part1 = Math.abs(hash).toString(36).toUpperCase().slice(0, 4).padEnd(4, "X");
+        var part2 = randomCode(4);
+        id = "MOB-" + part1 + "-" + part2;
+        localStorage.setItem("ZXONIVV1_MOBILE_ID", id);
+      }
+    } catch (e) {
+      id = "MOB-" + randomCode(4) + "-" + randomCode(4);
+    }
+    return id;
+  }
+
+  var myMobileId = getOrCreateMobileId();
+  if (deviceIdBadge) deviceIdBadge.textContent = "MOBILE ID: " + myMobileId;
+  if (menuDeviceIdBadge) menuDeviceIdBadge.textContent = "MOBILE ID: " + myMobileId;
+
+  function getLastSavedKey() {
+    try {
+      var last = (localStorage.getItem(LAST_KEY_STORAGE) || "").trim().toUpperCase();
+      if (last) return last;
+      return (localStorage.getItem(ACTIVE_KEY_STORAGE) || "").trim().toUpperCase();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function updateLastSavedKeyUI() {
+    var last = getLastSavedKey();
+    if (lastSavedKeyText) {
+      lastSavedKeyText.textContent = last || "ยังไม่มี";
+    }
+  }
+
+  function saveLastEnteredKey(k) {
+    var clean = (k || "").trim().toUpperCase();
+    if (!clean) return;
+    try {
+      localStorage.setItem(LAST_KEY_STORAGE, clean);
+      localStorage.setItem(ACTIVE_KEY_STORAGE, clean);
+    } catch (e) {}
+    updateLastSavedKeyUI();
+  }
+
+  keyInput.addEventListener("input", function () {
+    var typed = (keyInput.value || "").trim().toUpperCase();
+    if (typed.length >= 4) {
+      saveLastEnteredKey(typed);
+    }
+  });
+
+  btnRestoreLastKey.addEventListener("click", function () {
+    var last = getLastSavedKey();
+    if (!last) {
+      setError("ยังไม่มีคีย์ที่เคยกรอกล่าสุดในเครื่องนี้", "ยังไม่มี<br/>คีย์ล่าสุด");
+      return;
+    }
+    keyInput.value = last;
+    clearError();
+    badge.innerHTML = "พร้อม<br/>ยืนยัน";
+    hint.textContent = "กรอกคีย์ล่าสุดให้แล้ว: " + last + " (อยู่หน้า Gate จนกว่าจะกดยืนยันคีย์)";
+  });
+
+  function getKeyOwnersMap() {
+    try {
+      var raw = localStorage.getItem("ZXONIVV1_KEY_MOBILE_OWNERS");
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function checkAndBindKeyToMobile(keyStr) {
+    var k = keyStr.trim().toUpperCase();
+    var owners = getKeyOwnersMap();
+    if (owners[k] && owners[k] !== myMobileId) {
+      return {
+        allowed: false,
+        ownerId: owners[k],
+        reason: "คีย์ " + k + " ถูกผูกกับไอดีมือถือ " + owners[k] + " แล้ว (เข้าได้คนเดียวต่อเครื่อง)"
+      };
+    }
+    if (!owners[k]) {
+      owners[k] = myMobileId;
+      try {
+        localStorage.setItem("ZXONIVV1_KEY_MOBILE_OWNERS", JSON.stringify(owners));
+      } catch (e) {}
+    }
+    return { allowed: true, ownerId: myMobileId };
+  }
+
+  function getExpiredMap() {
+    try {
+      var raw = localStorage.getItem("ZXONIVV1_PERMANENT_EXPIRED_KEYS");
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function isPermanentlyExpired(keyStr) {
+    if (!keyStr) return false;
+    var k = keyStr.trim().toUpperCase();
+    var map = getExpiredMap();
+    return Boolean(map[k]);
+  }
+
+  function markKeyPermanentlyExpired(keyStr) {
+    if (!keyStr) return;
+    var k = keyStr.trim().toUpperCase();
+    try {
+      var map = getExpiredMap();
+      map[k] = Date.now();
+      localStorage.setItem("ZXONIVV1_PERMANENT_EXPIRED_KEYS", JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function loadRememberedKey() {
+    updateLastSavedKeyUI();
+    var saved = getLastSavedKey();
+    if (saved && !keyInput.value) {
+      keyInput.value = saved;
+    }
+    clearError();
+    badge.innerHTML = "รอตรวจ<br/>สอบ";
+    if (saved) {
+      hint.textContent = "ใส่คีย์ล่าสุดไว้ให้แล้ว: " + saved + " (กด 'ยืนยันคีย์ / VERIFY KEY' เพื่อเข้าใช้งาน)";
+    }
+  }
+
+  function getKeyExpiryMap() {
+    try {
+      var raw = localStorage.getItem("ZXONIVV1_KEY_EXPIRIES");
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function setKeyExpiry(keyStr, expMs) {
+    try {
+      var map = getKeyExpiryMap();
+      map[keyStr] = expMs;
+      localStorage.setItem("ZXONIVV1_KEY_EXPIRIES", JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function copyTextNow(txt) {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function () {});
+    }
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  btnCopyKeyBox.addEventListener("click", function () {
+    var val = (keyInput.value || "").trim().toUpperCase() || getLastSavedKey();
+    if (!val) {
+      setError("ยังไม่มีคีย์ให้ COPY กรุณาใส่คีย์ก่อน", "คีย์ไม่<br/>ถูกต้อง");
+      return;
+    }
+    saveLastEnteredKey(val);
+    if (isPermanentlyExpired(val)) {
+      setError("คีย์นี้หมดอายุถาวรแล้ว ไม่สามารถนำไปใช้ซ้ำได้", "หมดอายุ<br/>ถาวร");
+      return;
+    }
+    var check = checkAndBindKeyToMobile(val);
+    if (!check.allowed) {
+      setError(check.reason, "ล็อกไอดี<br/>อื่นแล้ว");
+      return;
+    }
+    copyTextNow(val);
+    clearError();
+    badge.innerHTML = "COPIED";
+    hint.textContent = "COPIED (" + detectedPhoneModel + " • " + myMobileId + "): " + val;
+  });
+
+  function extractEmbeddedTime(rawKey) {
+    var val = (rawKey || "").trim().toUpperCase();
+    var m = val.match(zumEmbeddedRegex);
+    if (!m) return null;
+
+    var code = m[1].toUpperCase();
+    if (code === "UNLIM") {
+      return { sec: null, code: code, desc: "UNLIM" };
+    }
+    var parts = code.match(/^T(\d+)([SMHD])$/);
+    if (!parts) return null;
+
+    var num = parseInt(parts[1], 10);
+    var unit = parts[2];
+    var mult = unit === "S" ? 1 : (unit === "M" ? 60 : (unit === "H" ? 3600 : 86400));
+    var sec = Math.max(1, num * mult);
+    return { sec: sec, code: code, desc: num + unit.toLowerCase() };
+  }
+
+  function setError(msg, pillHtml) {
+    badge.classList.add("err");
+    badge.innerHTML = pillHtml || "คีย์ไม่<br/>ถูกต้อง";
+    hint.classList.add("err");
+    hint.textContent = msg;
+  }
+
+  function clearError() {
+    badge.classList.remove("err");
+    hint.classList.remove("err");
+  }
+
+  function formatHMS(sec) {
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    function p(x) { return x < 10 ? "0" + x : String(x); }
+    return p(h) + ":" + p(m) + ":" + p(s);
+  }
+
+  function computeSecLeft() {
+    if (expiresAtMs === null) return null;
+    return Math.max(0, Math.floor((expiresAtMs - Date.now()) / 1000));
+  }
+
+  function updateSessionText() {
+    var targetName = currentLabel ? ("ZxonivV1 • " + currentLabel) : ("ZxonivV1 • " + currentKey);
+    var prefix = MODEL_VERSION + " • " + targetName;
+    if (expiresAtMs === null) {
+      sessionInfo.innerHTML = prefix + " • <span>UNLIM</span>";
+    } else {
+      remainingSec = computeSecLeft();
+      sessionInfo.innerHTML = prefix + " • <span>" + formatHMS(remainingSec) + "</span>";
+    }
+  }
+
+  function expireCurrentKeyPermanently() {
+    if (countdownInterval) clearInterval(countdownInterval);
+    var expiredKey = currentKey || (keyInput.value || "").trim().toUpperCase() || getLastSavedKey();
+    markKeyPermanentlyExpired(expiredKey);
+    showGate("หมดอายุ<br/>ถาวร");
+    setError("คีย์ " + expiredKey + " นับถอยหลังครบและหมดอายุถาวรแล้ว ต้องสร้างคีย์ใหม่", "หมดอายุ<br/>ถาวร");
+  }
+
+  function startContinuousTimer() {
+    if (countdownInterval) clearInterval(countdownInterval);
+    updateSessionText();
+    if (expiresAtMs === null) return;
+
+    countdownInterval = setInterval(function () {
+      remainingSec = computeSecLeft();
+      updateSessionText();
+      if (Date.now() >= expiresAtMs || remainingSec <= 0) {
+        expireCurrentKeyPermanently();
+      }
+    }, 250);
+  }
+
+  function showMenu(validKey, embeddedInfo) {
+    saveLastEnteredKey(validKey);
+
+    if (isPermanentlyExpired(validKey)) {
+      setError("คีย์ " + validKey + " หมดอายุถาวรแล้ว ไม่สามารถเข้าใช้งานได้อีก", "หมดอายุ<br/>ถาวร");
+      return;
+    }
+
+    var bindResult = checkAndBindKeyToMobile(validKey);
+    if (!bindResult.allowed) {
+      setError(bindResult.reason, "ล็อกไอดี<br/>อื่นแล้ว");
+      return;
+    }
+
+    currentKey = validKey;
+    if (!currentLabel) currentLabel = "";
+
+    var expiryMap = getKeyExpiryMap();
+    var savedPayload = null;
+    try {
+      var rawP = localStorage.getItem("ZXONIVV1_EMBEDDED_PAYLOAD");
+      if (rawP) savedPayload = JSON.parse(rawP);
+    } catch (e) {}
+
+    var expTxt = "UNLIM";
+    if (embeddedInfo.sec === null) {
+      expiresAtMs = null;
+      expTxt = "UNLIM";
+    } else if (typeof expiryMap[validKey] === "number") {
+      expiresAtMs = expiryMap[validKey];
+      expTxt = "EXPIRES: " + new Date(expiresAtMs).toLocaleTimeString("th-TH");
+    } else if (savedPayload && savedPayload.key === validKey && typeof savedPayload.expiresAt === "number") {
+      expiresAtMs = savedPayload.expiresAt;
+      setKeyExpiry(validKey, expiresAtMs);
+      expTxt = "EXPIRES: " + new Date(expiresAtMs).toLocaleTimeString("th-TH");
+    } else {
+      expiresAtMs = Date.now() + embeddedInfo.sec * 1000;
+      setKeyExpiry(validKey, expiresAtMs);
+      expTxt = "EXPIRES: " + new Date(expiresAtMs).toLocaleTimeString("th-TH");
+    }
+
+    infoEmbeddedText.textContent =
+      "MODEL: " + MODEL_VERSION +
+      " | PHONE: " + detectedPhoneModel +
+      " | KEY: " + validKey +
+      " | MOBILE ID: " + myMobileId +
+      " | " + expTxt;
+
+    if (expiresAtMs !== null && (Date.now() >= expiresAtMs || computeSecLeft() <= 0)) {
+      markKeyPermanentlyExpired(validKey);
+      setError("คีย์ " + validKey + " หมดอายุถาวรแล้ว ไม่สามารถเข้าใช้งานได้อีก", "หมดอายุ<br/>ถาวร");
+      return;
+    }
+
+    clearError();
+    gatePage.classList.add("hidden");
+    menuPage.classList.remove("hidden");
+    startContinuousTimer();
+  }
+
+  function showGate(statusHtml) {
+    if (countdownInterval) clearInterval(countdownInterval);
+    menuPage.classList.add("hidden");
+    gatePage.classList.remove("hidden");
+    clearError();
+    badge.innerHTML = statusHtml || "รอตรวจ<br/>สอบ";
+    updateLastSavedKeyUI();
+  }
+
+  document.getElementById("btnVerify").addEventListener("click", function () {
+    var val = (keyInput.value || "").trim().toUpperCase();
+    if (val) {
+      saveLastEnteredKey(val);
+    }
+    if (!val) {
+      setError("กรุณากรอกคีย์ก่อนกดยืนยัน", "คีย์ไม่<br/>ถูกต้อง");
+      return;
+    }
+    if (isPermanentlyExpired(val)) {
+      setError("คีย์ " + val + " หมดอายุถาวรแล้ว ไม่สามารถใช้ซ้ำได้", "หมดอายุ<br/>ถาวร");
+      return;
+    }
+    var emb = extractEmbeddedTime(val);
+    if (!emb) {
+      setError("คีย์ไม่ถูกต้อง: ต้องเป็นคีย์รูปแบบ ZUM-XXXX-T7M-XXXX หรือ ZUM-XXXX-UNLIM-XXXX", "คีย์ไม่<br/>ถูกต้อง");
+      return;
+    }
+    var bindResult = checkAndBindKeyToMobile(val);
+    if (!bindResult.allowed) {
+      setError(bindResult.reason, "ล็อกไอดี<br/>อื่นแล้ว");
+      return;
+    }
+    badge.innerHTML = "ผูกเครื่อง<br/>แล้ว";
+    hint.textContent = "[" + MODEL_VERSION + " • " + detectedPhoneModel + "] เซฟคีย์และผูกกับ " + myMobileId + " สำเร็จ (" + emb.desc + "): " + val;
+    showMenu(val, emb);
+  });
+
+  document.getElementById("btnClear").addEventListener("click", function () {
+    var typedNow = (keyInput.value || "").trim().toUpperCase();
+    if (typedNow) {
+      saveLastEnteredKey(typedNow);
+    }
+    var savedLast = getLastSavedKey();
+    keyInput.value = "";
+    showGate("รอตรวจ<br/>สอบ");
+    hint.textContent = savedLast
+      ? ("ล้างช่องชั่วคราวแล้ว แต่ยังจำคีย์ล่าสุด (" + savedLast + ") ไว้ กด 'ใส่คีย์ล่าสุด' ได้เลย")
+      : "ล้างช่องกรอกคีย์แล้ว";
+  });
+
+  document.getElementById("btnLogout").addEventListener("click", function () {
+    if (currentKey) saveLastEnteredKey(currentKey);
+    showGate("รอตรวจ<br/>สอบ");
+    var last = currentKey || getLastSavedKey();
+    if (last && !keyInput.value) keyInput.value = last;
+    if (last && isPermanentlyExpired(last)) {
+      setError("คีย์ " + last + " หมดอายุถาวรแล้ว", "หมดอายุ<br/>ถาวร");
+    }
+  });
+
+
+  var customSwitchMeta = {
+    swNeckLock: {
+      onText: "กำลังใช้งาน • Target: Neck (ล็อคคอตัวละคร)",
+      offText: "ไม่ได้ใช้งาน • Target: Neck",
+      storageKey: "ZXONIVV1_NECK_LOCK_CFG",
+      payload: { targetBone: "neck" }
+    },
+    swSkeletonEsp: {
+      onText: "กำลังใช้งาน • Mode: Skeleton Preview (UI State)",
+      offText: "ไม่ได้ใช้งาน • Mode: Skeleton Preview",
+      storageKey: "ZXONIVV1_SKELETON_ESP_CFG",
+      payload: { overlayMode: "skeleton_preview" }
+    },
+    swFfOutfit: {
+      onText: "กำลังใช้งาน • Profile: Free Fire Outfit Mod",
+      offText: "ไม่ได้ใช้งาน • Profile: Free Fire Outfit",
+      storageKey: "ZXONIVV1_FF_OUTFIT_MOD_CFG",
+      payload: { modType: "ff_character_outfit" }
+    }
+  };
+
+  function applyCustomSwitchConfig(switchId, enabled) {
+    var meta = customSwitchMeta[switchId];
+    if (!meta) return;
+    var el = document.getElementById(switchId);
+    var subEl = el ? document.getElementById(el.getAttribute("data-target")) : null;
+    if (el) {
+      el.classList.toggle("on", Boolean(enabled));
+    }
+    if (subEl) {
+      subEl.textContent = enabled ? meta.onText : meta.offText;
+      subEl.classList.toggle("active-txt", Boolean(enabled));
+    }
+    try {
+      localStorage.setItem(meta.storageKey, JSON.stringify(Object.assign({}, meta.payload, {
+        enabled: Boolean(enabled),
+        updatedAt: Date.now()
+      })));
+    } catch (e) {}
+  }
+
+  var switches = document.querySelectorAll(".ios-switch");
+  for (var i = 0; i < switches.length; i++) {
+    switches[i].addEventListener("click", function () {
+      var willEnable = !this.classList.contains("on");
+      var subId = this.getAttribute("data-target");
+      var subEl = document.getElementById(subId);
+      this.classList.toggle("on", willEnable);
+
+      if (this.id && customSwitchMeta[this.id]) {
+        applyCustomSwitchConfig(this.id, willEnable);
+        return;
+      }
+
+      if (subEl) {
+        subEl.textContent = willEnable ? "กำลังใช้งาน" : "ไม่ได้ใช้งาน";
+        subEl.classList.toggle("active-txt", willEnable);
+      }
+    });
+  }
+
+  var tabs = document.querySelectorAll(".m-tab");
+  var tabAimbot = document.getElementById("tabAimbot");
+  var tabMisc = document.getElementById("tabMisc");
+  var tabInfo = document.getElementById("tabInfo");
+
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener("click", function () {
+      for (var k = 0; k < tabs.length; k++) tabs[k].classList.remove("active");
+      this.classList.add("active");
+      var targetTab = this.getAttribute("data-tab");
+      tabAimbot.classList.toggle("hidden", targetTab !== "aimbot");
+      tabMisc.classList.toggle("hidden", targetTab !== "misc");
+      tabInfo.classList.toggle("hidden", targetTab !== "info");
+      if (currentKey && expiresAtMs !== null && Date.now() >= expiresAtMs) {
+        expireCurrentKeyPermanently();
+      } else {
+        updateSessionText();
+      }
+    });
+  }
+
+  function activateLockHallService(gameName) {
+    var swLock = document.getElementById("swLockHall");
+    var subLock = document.getElementById("subLockHall");
+    if (swLock) swLock.classList.add("on");
+    if (subLock) {
+      subLock.textContent = "กำลังใช้งาน (Lock Hall • " + gameName + ")";
+      subLock.classList.add("active-txt");
+    }
+    try {
+      localStorage.setItem("ZXONIVV1_LOCK_HALL_SERVICE", JSON.stringify({
+        service: "lock_hall",
+        game: gameName,
+        enabled: true,
+        updatedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function launchFreeFireApp(gameName) {
+    var schemes = ["freefireth://", "freefire://", "com.dts.freefireth://"];
+    var idx = 0;
+    function tryNextScheme() {
+      if (idx >= schemes.length) return;
+      var scheme = schemes[idx++];
+      var start = Date.now();
+      window.location.href = scheme;
+      setTimeout(function () {
+        if (!document.hidden && Date.now() - start < 1800) {
+          tryNextScheme();
+        }
+      }, 650);
+    }
+    tryNextScheme();
+  }
+
+  var gameCards = document.querySelectorAll(".game-card");
+  for (var g = 0; g < gameCards.length; g++) {
+    gameCards[g].addEventListener("click", function () {
+      var selectedGame = this.getAttribute("data-game") || "Free Fire";
+      currentLabel = selectedGame;
+      activateLockHallService(selectedGame);
+      updateSessionText();
+      setGameStatusMessage(
+        "กำลังเปิด " + selectedGame + " • โหมดที่เปิด: " + buildActiveFeaturesSummary()
+      );
+      if (/Free Fire/i.test(selectedGame)) {
+        launchFreeFireApp(selectedGame);
+      }
+    });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !menuPage.classList.contains("hidden")) {
+      if (currentKey && expiresAtMs !== null && Date.now() >= expiresAtMs) {
+        expireCurrentKeyPermanently();
+      } else {
+        updateSessionText();
+      }
+    }
+  });
+
+  var avatarCircle = document.getElementById("avatarCircle");
+  var avatarFile = document.getElementById("avatarFileInput");
+  var avatarImg = document.getElementById("avatarImg");
+  if (avatarCircle && avatarFile && avatarImg) {
+    avatarCircle.addEventListener("click", function () { avatarFile.click(); });
+    avatarFile.addEventListener("change", function (e) {
+      var file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        avatarImg.src = ev.target.result;
+        avatarImg.style.display = "block";
+        avatarCircle.classList.add("has-img");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+
+  var iosOverrideLabel = document.getElementById("iosOverrideLabel");
+  var btnSetIosVer = document.getElementById("btnSetIosVer");
+
+  function refreshPhoneBadges() {
+    detectedPhoneModel = detectPhoneModel();
+    if (phoneModelBadge) phoneModelBadge.textContent = "PHONE: " + detectedPhoneModel;
+    if (menuPhoneModelBadge) menuPhoneModelBadge.textContent = "PHONE: " + detectedPhoneModel;
+    if (iosOverrideLabel) {
+      var ov = getSavedIosOverride();
+      iosOverrideLabel.textContent = ov ? ("iOS " + ov) : "อัตโนมัติ";
+    }
+  }
+
+  if (btnSetIosVer) {
+    btnSetIosVer.addEventListener("click", function () {
+      var cur = getSavedIosOverride();
+      var inputVer = prompt("ใส่เลขเวอร์ชัน iOS ที่ต้องการ (เช่น 26.4.1 หรือ 18.7) หรือเว้นว่างเพื่อกลับเป็นอัตโนมัติ:", cur);
+      if (inputVer === null) return;
+      var cleaned = inputVer.trim().replace(/[^0-9.]/g, "");
+      try {
+        if (cleaned) {
+          localStorage.setItem("ZXONIVV1_IOS_VER_OVERRIDE", cleaned);
+        } else {
+          localStorage.removeItem("ZXONIVV1_IOS_VER_OVERRIDE");
+        }
+      } catch (e) {}
+      refreshPhoneBadges();
+      hint.textContent = cleaned
+        ? ("ตั้งค่าเป็น " + detectedPhoneModel + " เรียบร้อย")
+        : ("กลับเป็นโหมดตรวจจับอัตโนมัติ: " + detectedPhoneModel);
+    });
+  }
+
+  var btnQuickIos26 = document.getElementById("btnQuickIos26");
+  var btnResetIosAuto = document.getElementById("btnResetIosAuto");
+  if (btnQuickIos26) {
+    btnQuickIos26.addEventListener("click", function () {
+      try { localStorage.setItem("ZXONIVV1_IOS_VER_OVERRIDE", "26"); } catch (e) {}
+      refreshPhoneBadges();
+      hint.textContent = "ตั้งค่าเป็น iPhone (iOS 26) เรียบร้อย";
+    });
+  }
+  if (btnResetIosAuto) {
+    btnResetIosAuto.addEventListener("click", function () {
+      try { localStorage.removeItem("ZXONIVV1_IOS_VER_OVERRIDE"); } catch (e) {}
+      refreshPhoneBadges();
+      hint.textContent = "รีเซ็ตกลับเป็นอัตโนมัติแล้ว (UA: " + (navigator.userAgent || "") + ")";
+    });
+  }
+  refreshPhoneBadges();
+
+  var btnOpenGenPage = document.getElementById("btnOpenGenPage");
+  if (btnOpenGenPage) {
+    btnOpenGenPage.addEventListener("click", function () {
+      window.location.href = "generator.html";
+    });
+  }
+
+  function loadSavedCustomSwitches() {
+    Object.keys(customSwitchMeta).forEach(function (swId) {
+      var meta = customSwitchMeta[swId];
+      try {
+        var raw = localStorage.getItem(meta.storageKey);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (typeof parsed.enabled === "boolean") {
+            applyCustomSwitchConfig(swId, parsed.enabled);
+          }
+        }
+      } catch (e) {}
+    });
+  }
+  loadSavedCustomSwitches();
+
+
+  var inlineGenModal = document.getElementById("inlineGenModal");
+  var btnCloseInlineGen = document.getElementById("btnCloseInlineGen");
+  var inlineGenDur = document.getElementById("inlineGenDur");
+  var inlineGenKeyOut = document.getElementById("inlineGenKeyOut");
+  var btnInlineGenMake = document.getElementById("btnInlineGenMake");
+  var btnInlineGenUse = document.getElementById("btnInlineGenUse");
+
+  function buildInlineZumKey() {
+    var raw = (inlineGenDur && inlineGenDur.value ? inlineGenDur.value : "7m").trim().toUpperCase();
+    var m = raw.match(/^(\d+)\s*([SMHD])$/);
+    var num = 7, unit = "M", sec = 420;
+    if (m) {
+      num = Math.max(1, parseInt(m[1], 10));
+      unit = m[2];
+      var mult = unit === "S" ? 1 : (unit === "M" ? 60 : (unit === "H" ? 3600 : 86400));
+      sec = num * mult;
+    } else {
+      var n = parseInt(raw, 10);
+      if (!isNaN(n) && n > 0) {
+        num = n; unit = "M"; sec = n * 60;
+      }
+    }
+    var label = "T" + num + unit;
+    var k = "ZUM-" + randomCode(4) + "-" + label + "-" + randomCode(4);
+    var expMs = Date.now() + sec * 1000;
+    if (inlineGenKeyOut) inlineGenKeyOut.textContent = k;
+    saveLastEnteredKey(k);
+    setKeyExpiry(k, expMs);
+    return k;
+  }
+
+  if (btnOpenGenPage) {
+    btnOpenGenPage.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (inlineGenModal) {
+        inlineGenModal.classList.remove("hidden");
+        buildInlineZumKey();
+      } else {
+        window.location.href = "generator.html";
+      }
+    }, true);
+  }
+
+  if (btnCloseInlineGen && inlineGenModal) {
+    btnCloseInlineGen.addEventListener("click", function () {
+      inlineGenModal.classList.add("hidden");
+    });
+  }
+
+  if (btnInlineGenMake) {
+    btnInlineGenMake.addEventListener("click", function () {
+      buildInlineZumKey();
+    });
+  }
+
+  if (btnInlineGenUse) {
+    btnInlineGenUse.addEventListener("click", function () {
+      var made = (inlineGenKeyOut && inlineGenKeyOut.textContent) ? inlineGenKeyOut.textContent.trim() : buildInlineZumKey();
+      if (keyInput) keyInput.value = made;
+      if (inlineGenModal) inlineGenModal.classList.add("hidden");
+      clearError();
+      badge.innerHTML = "พร้อม<br/>ยืนยัน";
+      hint.textContent = "ใส่คีย์ที่สร้างใหม่ให้แล้ว: " + made;
+    });
+  }
+
+
+  var gameStatusText = document.getElementById("gameStatusText");
+
+  function setGameStatusMessage(msg) {
+    if (gameStatusText) {
+      gameStatusText.textContent = msg;
+    }
+  }
+
+  function buildActiveFeaturesSummary() {
+    var active = [];
+    var allSwitches = document.querySelectorAll("#menuPage .ios-switch");
+    for (var s = 0; s < allSwitches.length; s++) {
+      if (allSwitches[s].classList.contains("on")) {
+        var card = allSwitches[s].closest(".feat-card");
+        var titleEl = card ? card.querySelector(".feat-title") : null;
+        if (titleEl && titleEl.textContent) {
+          active.push(titleEl.textContent.trim());
+        }
+      }
+    }
+    return active.length ? active.join(", ") : "ไม่มีฟีเจอร์ที่เปิดอยู่";
+  }
+
+  // อัปเดตข้อความสถานะตัวเกมเมื่อสลับสวิตช์ในหน้าเมนู
+  var menuSwitchList = document.querySelectorAll("#menuPage .ios-switch");
+  for (var ms = 0; ms < menuSwitchList.length; ms++) {
+    menuSwitchList[ms].addEventListener("click", function () {
+      var activeGameName = currentLabel || "ยังไม่ได้เลือกเกม";
+      setGameStatusMessage(
+        "เกม: " + activeGameName + " • โหมดที่เปิด: " + buildActiveFeaturesSummary()
+      );
+    });
+  }
+
+  loadRememberedKey();
+})();
+</script>
+</body>
+</html>
